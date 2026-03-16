@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --bg:        #0a0a0c;
+    --surface:   #111114;
+    --surface-2: #17171c;
+    --border:    #22222c;
+    --border-2:  #2c2c38;
+    --text:      #e6e1d4;
+    --text-2:    #9898aa;
+    --text-3:    #505060;
+    --gold:      #c89530;
+    --gold-2:    #e8b040;
+    --gold-dim:  #1e160a;
+    --red:       #e05050;
+    --green:     #50c080;
+    --amber:     #d49030;
+  }
+
+  * { @apply border-[#22222c]; }
+
+  html { font-size: 15px; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
+
+  ::selection { background: var(--gold-dim); color: var(--gold-2); }
+}
+
+@layer components {
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .card-sm {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-medium rounded-lg
+           transition-all duration-150 focus:outline-none
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    background: var(--gold);
+    color: #0a0a0c;
+    padding: 0.5rem 1.1rem;
+    font-family: "DM Sans", sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--gold-2); }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 font-medium rounded-lg
+           transition-all duration-150;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border-2);
+    padding: 0.5rem 1.1rem;
+  }
+  .btn-secondary:hover { border-color: var(--border-2); background: var(--surface-3, #22222c); }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg transition-all duration-150;
+    color: var(--text-2);
+    padding: 0.45rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  .btn-ghost:hover { color: var(--text); background: var(--surface-2); }
+
+  /* ── Form ── */
+  .input {
+    @apply w-full rounded-lg transition-all duration-150 focus:outline-none;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9rem;
+    font-family: "DM Sans", sans-serif;
+  }
+  .input::placeholder { color: var(--text-3); }
+  .input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,149,48,0.12); }
+
+  .label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-2);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center rounded-md text-xs font-medium;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid;
+  }
+  .badge-green  { background: rgba(80,192,122,0.1); color: #50c080; border-color: rgba(80,192,122,0.2); }
+  .badge-red    { background: rgba(224,80,80,0.1);  color: #e05050; border-color: rgba(224,80,80,0.2); }
+  .badge-yellow { background: rgba(212,144,48,0.1); color: #d49030; border-color: rgba(212,144,48,0.2); }
+  .badge-blue   { background: rgba(200,149,48,0.1); color: var(--gold); border-color: rgba(200,149,48,0.2); }
+  .badge-gray   { background: var(--surface-2); color: var(--text-2); border-color: var(--border); }
+
+  /* ── Typography ── */
+  .section-title {
+    font-family: "Syne", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .text-muted { color: var(--text-2); font-size: 0.875rem; }
+
+  /* ── Score bar ── */
+  .score-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+}

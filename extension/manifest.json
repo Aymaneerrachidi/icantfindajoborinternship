@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Career Copilot AI",
+  "version": "1.0.0",
+  "description": "AI career assistant for LinkedIn and Indeed — instant match scores, cover letters, and resume hints.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://indeed.com/*",
+    "https://www.indeed.com/*",
+    "http://localhost:8000/*",
+    "https://api.careercopilot.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://www.linkedin.com/jobs/view/*"
+      ],
+      "js": ["content/shared.js", "content/linkedin.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.indeed.com/viewjob*",
+        "https://indeed.com/viewjob*"
+      ],
+      "js": ["content/shared.js", "content/indeed.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Career Copilot AI",
+    "default_icon": {
+      "16":  "assets/icon-16.png",
+      "32":  "assets/icon-32.png",
+      "48":  "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "icons": {
+    "16":  "assets/icon-16.png",
+    "32":  "assets/icon-32.png",
+    "48":  "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  }
+}

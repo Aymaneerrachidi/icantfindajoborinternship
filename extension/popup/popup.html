@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Copilot AI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 380px;
+      min-height: 200px;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 13px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid #1e293b;
+      background: #0f172a;
+    }
+    .logo { display: flex; align-items: center; gap: 8px; }
+    .logo-icon {
+      width: 28px; height: 28px;
+      background: #4f46e5; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .logo-name { font-weight: 600; font-size: 13px; }
+    .plan-badge {
+      font-size: 10px; font-weight: 600; padding: 2px 7px;
+      border-radius: 999px; background: #1e293b; color: #94a3b8;
+      border: 1px solid #334155; text-transform: uppercase;
+    }
+    .plan-badge.pro { background: #312e81; color: #a5b4fc; border-color: #4338ca; }
+
+    /* Body */
+    .body { padding: 12px; }
+
+    /* Auth view */
+    .auth-view { padding: 16px 12px; }
+    .auth-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .auth-sub { color: #94a3b8; font-size: 12px; margin-bottom: 16px; }
+
+    .input {
+      width: 100%; padding: 8px 10px;
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 7px; color: #f1f5f9; font-size: 12px;
+      outline: none; margin-bottom: 8px;
+      transition: border-color 0.15s;
+    }
+    .input:focus { border-color: #4f46e5; }
+    .input::placeholder { color: #64748b; }
+
+    .btn {
+      width: 100%; padding: 9px;
+      border: none; border-radius: 7px;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: #4f46e5; color: white; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ghost { background: transparent; color: #94a3b8; font-size: 11px; margin-top: 8px; }
+    .btn-ghost:hover { color: #f1f5f9; }
+
+    /* Analysis view */
+    .score-hero {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 12px;
+      background: #1e293b; border: 1px solid #334155; border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .score-left .job-title { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+    .score-left .company { color: #94a3b8; font-size: 11px; }
+    .score-number { font-size: 36px; font-weight: 800; }
+    .score-label { font-size: 10px; color: #94a3b8; text-align: right; }
+
+    .section { margin-bottom: 10px; }
+    .section-title { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin-bottom: 6px; }
+
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      font-size: 10px; font-weight: 500; padding: 2px 8px;
+      border-radius: 999px; border: 1px solid;
+    }
+    .chip-green  { background: #052e16; color: #4ade80; border-color: #166534; }
+    .chip-red    { background: #450a0a; color: #f87171; border-color: #7f1d1d; }
+    .chip-blue   { background: #1e1b4b; color: #a5b4fc; border-color: #312e81; }
+    .chip-gray   { background: #1e293b; color: #94a3b8; border-color: #334155; }
+
+    .action-btn {
+      width: 100%; padding: 9px; margin-top: 4px;
+      background: #1e293b; border: 1px solid #334155; border-radius: 7px;
+      color: #f1f5f9; font-size: 11px; font-weight: 500;
+      cursor: pointer; text-align: left;
+      display: flex; align-items: center; gap: 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .action-btn:hover { background: #273347; border-color: #4f46e5; }
+    .action-icon { font-size: 14px; }
+
+    /* Cover letter display */
+    .cover-letter-box {
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+      padding: 10px; font-size: 11px; color: #cbd5e1; line-height: 1.6;
+      max-height: 200px; overflow-y: auto; white-space: pre-wrap;
+      margin-bottom: 8px;
+    }
+
+    /* States */
+    .loading { text-align: center; padding: 24px; color: #64748b; }
+    .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid #334155; border-top-color: #4f46e5; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .no-job { text-align: center; padding: 24px 16px; color: #64748b; }
+    .no-job-icon { font-size: 28px; margin-bottom: 8px; }
+    .no-job p { font-size: 12px; line-height: 1.5; }
+
+    .error { color: #f87171; font-size: 11px; margin-top: 6px; text-align: center; }
+
+    .divider { height: 1px; background: #1e293b; margin: 8px 0; }
+
+    .open-app-btn {
+      display: block; text-align: center; padding: 8px;
+      color: #6366f1; font-size: 11px; text-decoration: none;
+      border-top: 1px solid #1e293b; margin-top: 8px;
+    }
+    .open-app-btn:hover { color: #a5b4fc; }
+
+    .logout-btn { font-size: 10px; color: #64748b; background: none; border: none; cursor: pointer; }
+    .logout-btn:hover { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
